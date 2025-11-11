@@ -1,0 +1,4 @@
+
+public enum Piece {
+    RED, WHITE, RED_KING, WHITE_KING
+}
