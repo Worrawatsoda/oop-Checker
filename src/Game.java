@@ -1,12 +1,21 @@
+/*
+ * หน้าที่: เก็บสถานะข้อมูลของเกม (State Management)
+ * รายละเอียดการทำงาน:
+ * - เก็บข้อมูลว่าตาใครเดิน (Current Player)
+ * - เก็บจำนวนคะแนน/หมากที่ถูกกิน (Captured Count)
+ * - ตรวจสอบเงื่อนไขจบเกม (Win/Loss Condition)
+ */
 
 public class Game {
 
+    // ตัวแปรเก็บผู้เล่นปัจจุบัน (เริ่มที่ RED)
     private Piece currentPlayer = Piece.RED;
 
     public Piece getCurrentPlayer() {
         return currentPlayer;
     }
 
+    // ตัวแปรเช็คว่าตานี้มีการบังคับกินหรือไม่
     private boolean captureAvailable = false;
 
     public boolean isCaptureAvailable() {
@@ -17,6 +26,7 @@ public class Game {
         this.captureAvailable = captureAvailable;
     }
 
+    // สลับตาผู้เล่น
     public void switchPlayer() {
         currentPlayer = (currentPlayer == Piece.RED) ? Piece.WHITE : Piece.RED;
     }
@@ -27,6 +37,7 @@ public class Game {
         return winner;
     }
 
+    // ตรวจสอบว่าจบเกมหรือยัง (ฝ่ายใดฝ่ายหนึ่งหมดตัวเดิน)
     public boolean isGameOver(Board board) {
         if (board.getPieceCount(Piece.RED) == 0) {
             winner = Piece.WHITE;
@@ -39,6 +50,7 @@ public class Game {
         return false;
     }
 
+    // เก็บจำนวนหมากที่ถูกกิน
     private int redCaptured = 0;
     private int whiteCaptured = 0;
 
@@ -58,6 +70,7 @@ public class Game {
         whiteCaptured++;
     }
 
+    // รีเซ็ตเกมเพื่อเริ่มใหม่
     public void reset() {
         currentPlayer = Piece.RED;
         winner = null;
